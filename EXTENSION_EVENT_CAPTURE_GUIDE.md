@@ -1120,5 +1120,3 @@ Save this as `EXTENSION_EVENT_CAPTURE_GUIDE.md` in your extension project. It in
 4. Backend integration details
 5. Testing checklist
 6. Performance and security considerations
-
-The document is ready to share with your extension developers. Should I create a separate backend API specification document for the Python FastAPI endpoint?

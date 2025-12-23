@@ -1,7 +1,7 @@
 // public/background.js
 // Background service worker - creates an offscreen document to perform capture
 const OFFSCREEN_URL = "offscreen.html";
-const NODE_SERVER_URL = "http://localhost:3000/api/v1/recording/process-recording";
+const NODE_SERVER_URL = "http://localhost:3001/api/v1/recording/process-recording";
 
 // Event storage for buffering events from content script
 let eventBuffer = [];

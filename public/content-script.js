@@ -90,6 +90,7 @@ function removeEventListeners() {
   window.removeEventListener('popstate', handleStepChange);
 }
 
+
 // Click event handler
 function handleClick(e) {
   if (!isRecording) return;

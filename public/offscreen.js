@@ -12,9 +12,9 @@ let sessionId = null;
 let pendingUploads = [];
 let isStoppingRecording = false;
 
-const VIDEO_UPLOAD_URL = "http://localhost:3000/api/v1/recording/video-chunk";
-const AUDIO_UPLOAD_URL = "http://localhost:3000/api/v1/recording/audio-chunk";
-const DASHBOARD_URL = "http://localhost:3001/recording";
+const VIDEO_UPLOAD_URL = "http://localhost:3001/api/v1/recording/video-chunk";
+const AUDIO_UPLOAD_URL = "http://localhost:3001/api/v1/recording/audio-chunk";
+const DASHBOARD_URL = "http://localhost:3000/recording";
 
 let isRecording = false;
 
@@ -84,17 +84,17 @@ async function startRecording() {
     // Request microphone - should succeed without prompt (popup already granted)
     console.log("[offscreen] Requesting microphone stream...");
     try {
-      micStream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true
-        },
-        video: false
-      });
+      // micStream = await navigator.mediaDevices.getUserMedia({
+      //   audio: {
+      //     echoCancellation: true,
+      //     noiseSuppression: true,
+      //     autoGainControl: true
+      //   },
+      //   video: false
+      // });
 
-      const audioTrack = micStream.getAudioTracks()[0];
-      console.log("[offscreen] ✓ Microphone:", audioTrack?.label);
+      // const audioTrack = micStream.getAudioTracks()[0];
+      // console.log("[offscreen] ✓ Microphone:", audioTrack?.label);
     } catch (micErr) {
       console.error("[offscreen] ✗ Microphone failed:", micErr.name, micErr.message);
       isRecording = false;
@@ -129,18 +129,18 @@ async function startRecording() {
     // Start recorders
     console.log("[offscreen] Starting recorders...");
     videoRecorder = new MediaRecorder(screenStream, { mimeType: "video/webm; codecs=vp9" });
-    audioRecorder = new MediaRecorder(micStream, { mimeType: "audio/webm; codecs=opus" });
+    // audioRecorder = new MediaRecorder(micStream, { mimeType: "audio/webm; codecs=opus" });
 
     videoRecorder.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) uploadVideoChunk(e.data);
     };
-    audioRecorder.ondataavailable = (e) => {
-      if (e.data && e.data.size > 0) uploadAudioChunk(e.data);
-    };
+    // audioRecorder.ondataavailable = (e) => {
+    //   if (e.data && e.data.size > 0) uploadAudioChunk(e.data);
+    // };
 
     // ✅ SAFE FIX #2: Increased from 200ms to 1000ms for video, 1000ms to 2000ms for audio
     videoRecorder.start(1000);
-    audioRecorder.start(2000);
+    // audioRecorder.start(2000);
 
     console.log("[offscreen] ✓ Recording started");
   } catch (err) {
